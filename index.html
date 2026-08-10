@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeopleHub - Employee Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo"><div class="logo-icon">P</div><div><strong>PeopleHub</strong><small>Employee Management</small></div></div>
+  <nav>
+    <a class="nav-link active" href="#"><span>⌂</span>Dashboard</a>
+    <a class="nav-link" href="#employees"><span>👥</span>Employees</a>
+    <a class="nav-link" href="#departments"><span>▦</span>Departments</a>
+    <a class="nav-link" href="#"><span>◷</span>Attendance</a>
+    <a class="nav-link" href="#"><span>▤</span>Reports</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="help-card"><strong>Need help?</strong><p>Check the employee management documentation.</p><button onclick="showToast('Documentation opened')">View Documentation</button></div>
+    <button class="nav-link"><span>↪</span>Logout</button>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+  <div class="breadcrumb">Workspace / Employee Management</div>
+  <div class="top-actions">
+    <button class="icon-button" onclick="toggleTheme()">☾</button>
+    <div class="notification">🔔<span></span></div>
+    <div class="profile"><div class="avatar">AB</div><div><strong>Admin User</strong><small>Administrator</small></div></div>
+  </div>
+</header>
+
+<section class="content">
+<div class="hero">
+  <div><div class="eyebrow">EMPLOYEE MANAGEMENT</div><h1>Good morning, Ashvanth 👋</h1><p>Manage your workforce, departments and employee information.</p></div>
+  <button class="primary-button" onclick="openEmployeeModal()">+ Add Employee</button>
+</div>
+
+<div class="stats">
+  <div class="stat-card"><div class="stat-header"><span>Total Employees</span><div class="stat-icon blue">👥</div></div><h2 id="totalEmployees">0</h2><div class="stat-footer positive">↑ 8.2% <span>from last month</span></div></div>
+  <div class="stat-card"><div class="stat-header"><span>Active Employees</span><div class="stat-icon green">✓</div></div><h2 id="activeEmployees">0</h2><div class="stat-footer positive">↑ 5.4% <span>from last month</span></div></div>
+  <div class="stat-card"><div class="stat-header"><span>Departments</span><div class="stat-icon purple">▦</div></div><h2 id="departmentCount">0</h2><div class="stat-footer">Across organization</div></div>
+  <div class="stat-card"><div class="stat-header"><span>On Leave</span><div class="stat-icon orange">◷</div></div><h2 id="leaveEmployees">0</h2><div class="stat-footer">Currently unavailable</div></div>
+</div>
+
+<section class="panel" id="employees">
+<div class="panel-header"><div><h2>Employees</h2><p>Manage and monitor your organization employees.</p></div><button class="secondary-button" onclick="exportEmployees()">↓ Export</button></div>
+<div class="filters">
+  <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search employee name, email or ID..." oninput="renderEmployees()"></div>
+  <select id="departmentFilter" onchange="renderEmployees()"><option value="">All Departments</option></select>
+  <select id="statusFilter" onchange="renderEmployees()"><option value="">All Status</option><option>Active</option><option>On Leave</option><option>Inactive</option></select>
+</div>
+<div class="table-container"><table><thead><tr><th>EMPLOYEE</th><th>EMPLOYEE ID</th><th>DEPARTMENT</th><th>ROLE</th><th>JOINED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="employeeTable"></tbody></table></div>
+</section>
+
+<section class="panel" id="departments">
+<div class="panel-header"><div><h2>Departments</h2><p>Employee distribution across departments.</p></div></div>
+<div class="department-grid" id="departmentCards"></div>
+</section>
+
+<footer><span>PeopleHub Employee Management System</span><span id="clock"></span></footer>
+</section>
+</main>
+</div>
+
+<div class="modal hidden" id="employeeModal">
+<div class="modal-card">
+<button class="modal-close" onclick="closeEmployeeModal()">×</button>
+<div class="modal-icon">👤</div><h2 id="modalTitle">Add Employee</h2><p>Enter employee information below.</p>
+<form id="employeeForm">
+<input type="hidden" id="employeeIndex">
+<div class="form-grid">
+<label>Full Name<input id="employeeName" required placeholder="e.g. John Smith"></label>
+<label>Employee ID<input id="employeeId" required placeholder="EMP-1001"></label>
+<label>Email<input type="email" id="employeeEmail" required placeholder="john@company.com"></label>
+<label>Phone<input id="employeePhone" placeholder="+91 98765 43210"></label>
+<label>Department<select id="employeeDepartment"><option>Engineering</option><option>Technology Operations</option><option>Human Resources</option><option>Finance</option><option>Marketing</option><option>Sales</option></select></label>
+<label>Role<input id="employeeRole" required placeholder="Software Engineer"></label>
+<label>Joining Date<input type="date" id="employeeJoining" required></label>
+<label>Status<select id="employeeStatus"><option>Active</option><option>On Leave</option><option>Inactive</option></select></label>
+</div>
+<div class="form-actions"><button type="button" class="secondary-button" onclick="closeEmployeeModal()">Cancel</button><button class="primary-button">Save Employee</button></div>
+</form>
+</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
